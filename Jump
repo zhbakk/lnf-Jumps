@@ -1,0 +1,28 @@
+-- GUI Jump Power Controller
+-- LocalScript ใส่ใน ScreenGui
+
+local player = game.Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local humanoid = character:WaitForChild("Humanoid")
+
+local textBox = script.Parent:WaitForChild("TextBox")  -- กล่องกรอกตัวเลข Jump Power
+local button = script.Parent:WaitForChild("TextButton") -- ปุ่มกดเพื่อเปลี่ยน
+
+button.Text = "Set Jump Power"
+
+button.MouseButton1Click:Connect(function()
+	local value = tonumber(textBox.Text)
+
+	if value then
+		humanoid.JumpPower = value
+		button.Text = "Jump Power: "..value
+	else
+		button.Text = "กรอกตัวเลข!"
+	end
+end)
+
+-- อัปเดตตัวละครใหม่ตอนรีสไป
+player.CharacterAdded:Connect(function(char)
+	character = char
+	humanoid = character:WaitForChild("Humanoid")
+end)
